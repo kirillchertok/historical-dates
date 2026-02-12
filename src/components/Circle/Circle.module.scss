@@ -1,0 +1,14 @@
+@use '../../styles/variables.scss';
+
+.circle {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 30%;
+    aspect-ratio: 1 / 1;
+    border-radius: variables.$border-radius-circle;
+    border: variables.$border-width-sm solid variables.$border-color-east-bay-light;
+    transform: translate(-50%, -50%) rotate(calc(var(--step) * (-1 * var(--active))));
+    transition: transform 0.6s ease;
+    --step: calc(360deg / var(--count));
+}

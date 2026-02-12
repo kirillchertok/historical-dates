@@ -1,0 +1,56 @@
+@use '../../../styles/variables.scss';
+
+.dotWrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(calc(var(--step) * var(--i) + 30deg));
+    pointer-events: none;
+}
+
+.dot {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%)
+        rotate(calc(-1 * (var(--step) * (var(--i) - var(--active)) + 30deg)));
+    width: 6px;
+    aspect-ratio: 1 / 1;
+    border-radius: variables.$border-radius-circle;
+    color: variables.$font-color-east-bay;
+    background: variables.$bg-color-east-bay;
+    border: variables.$border-width-sm solid variables.$border-color-east-bay;
+    cursor: pointer;
+    pointer-events: all;
+    font-size: 0;
+    transition: all 0.3s linear;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.dot:hover {
+    font-size: variables.$font-size-sm;
+    width: 40px;
+    background-color: variables.$bg-color-white;
+}
+
+.active {
+    font-size: variables.$font-size-sm;
+    width: 40px;
+    background-color: variables.$bg-color-white;
+}
+
+.name {
+    position: absolute;
+    top: 0%;
+    left: 50%;
+    transform: translate(-50%, -50%)
+        rotate(calc(-1 * (var(--step) * (var(--i) - var(--active)) + 30deg)))
+        translateX(calc(50% + 35px));
+    color: variables.$font-color-east-bay;
+    font-size: variables.$font-size-sm;
+}
