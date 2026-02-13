@@ -1,0 +1,22 @@
+@use '../../../styles/variables.scss';
+
+.container {
+    width: 30%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: variables.$spacing-gap-md;
+    margin: 0 variables.$spacing-padding-left;
+}
+
+.year {
+    font-size: variables.$font-size-sm;
+    font-weight: bold;
+    color: variables.$font-color-royal-blue-darker;
+}
+
+.info {
+    font-size: variables.$font-size-sm;
+    color: variables.$font-color-east-bay;
+}

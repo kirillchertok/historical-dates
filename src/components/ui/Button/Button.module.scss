@@ -1,0 +1,34 @@
+@use '../../../styles/variables.scss';
+
+.btn {
+    aspect-ratio: 1 / 1;
+    background-color: transparent;
+    border-radius: variables.$border-radius-circle;
+    cursor: pointer;
+    font-size: variables.$font-size-md;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s linear;
+    width: 40px;
+
+    &--primary {
+        border: variables.$border-width-sm solid variables.$border-color-east-bay;
+        color: variables.$font-color-east-bay;
+    }
+
+    &--secondary {
+        border: none;
+        color: variables.$font-color-royal-blue-darker;
+        box-shadow: 0 0 6px rgba(variables.$font-color-royal-blue-darker, 0.3);
+    }
+
+    &:hover {
+        transform: scale(1.05);
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
+}

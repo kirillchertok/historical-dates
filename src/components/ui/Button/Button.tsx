@@ -1,0 +1,20 @@
+import { ButtonHTMLAttributes } from 'react';
+import { ButtonSide, ButtonGroup } from '../../../types/Button';
+import styles from './Button.module.scss';
+
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+    group: ButtonGroup;
+    side: ButtonSide;
+}
+
+export const Button = ({ side, group, disabled, ...attrs }: ButtonProps) => {
+    return (
+        <button
+            className={`${styles.btn} ${styles[`btn--${group}`]}`}
+            disabled={disabled}
+            {...attrs}
+        >
+            <span>{side === ButtonSide.LEFT ? '<' : '>'}</span>
+        </button>
+    );
+};

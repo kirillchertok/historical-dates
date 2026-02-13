@@ -1,0 +1,82 @@
+@use '../../styles/variables.scss';
+
+.container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: 1;
+    padding-top: 10%;
+}
+
+.header {
+    height: 17%;
+    width: 25%;
+    padding-left: variables.$spacing-padding-left;
+    border-left: variables.$border-width-lg solid transparent;
+    border-image: variables.$border-color-gradient 1;
+
+    &__text {
+        font-weight: bold;
+        font-size: variables.$font-size-lg;
+        color: variables.$font-color-east-bay;
+    }
+}
+
+.period {
+    width: 100%;
+    height: 30%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: variables.$spacing-gap-lg;
+}
+
+.year {
+    font-size: variables.$font-size-xl;
+
+    &__start {
+        color: variables.$font-color-royal-blue-darker;
+    }
+
+    &__end {
+        color: variables.$font-color-brilliant-rose;
+    }
+}
+
+.current_preriod {
+    margin-top: 2%;
+    padding-left: variables.$spacing-padding-left;
+}
+
+.page_number {
+    font-size: variables.$font-size-xs;
+    color: variables.$font-color-east-bay;
+
+    &__changers {
+        padding-top: variables.$spacing-gap-sm;
+        display: flex;
+        gap: variables.$spacing-gap-md;
+    }
+}
+
+.period_data {
+    position: relative;
+    width: 100%;
+    height: 30%;
+    margin-top: variables.$spacing-gap-lg;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    &__changers {
+        padding: 0 variables.$spacing-gap-sm;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}

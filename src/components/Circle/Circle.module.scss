@@ -1,6 +1,7 @@
 @use '../../styles/variables.scss';
 
 .circle {
+    z-index: 2;
     position: absolute;
     top: 45%;
     left: 50%;
