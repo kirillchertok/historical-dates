@@ -10,7 +10,7 @@ export const Home = () => {
                 <div className={styles.container__elem} />
                 <div className={styles.container__elem} />
                 <div className={styles.container__elem} />
-                <Circle items={[0, 1, 2, 3, 4, 5]} />
+                <Circle />
                 <PeriodInfo />
             </div>
         </div>

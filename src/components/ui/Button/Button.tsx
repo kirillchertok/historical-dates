@@ -7,11 +7,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     side: ButtonSide;
 }
 
-export const Button = ({ side, group, disabled, ...attrs }: ButtonProps) => {
+export const Button = ({ side, group, disabled, onClick, ...attrs }: ButtonProps) => {
     return (
         <button
             className={`${styles.btn} ${styles[`btn--${group}`]}`}
-            disabled={disabled}
+            onClick={onClick}
             {...attrs}
         >
             <span>{side === ButtonSide.LEFT ? '<' : '>'}</span>

@@ -1,12 +1,15 @@
 import styles from './PeriodDataBlock.module.scss';
 
-export const PeriodDataBlock = () => {
+interface PeriodDataBlockProps {
+    year: number;
+    description: string;
+}
+
+export const PeriodDataBlock = ({ year, description }: PeriodDataBlockProps) => {
     return (
         <div className={styles.container}>
-            <span className={styles.year}>2015</span>
-            <span className={styles.info}>
-                13 сентября — частное солнечное затмение, видимое в Южной Африке и части Антарктиды
-            </span>
+            <span className={styles.year}>{year}</span>
+            <span className={styles.info}>{description}</span>
         </div>
     );
 };

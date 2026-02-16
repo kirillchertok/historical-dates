@@ -1,5 +1,16 @@
 @use '../../styles/variables.scss';
 
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .container {
     width: 100%;
     height: 100%;
@@ -61,22 +72,41 @@
 }
 
 .period_data {
+    display: flex;
+    align-items: center;
     position: relative;
     width: 100%;
     height: 30%;
     margin-top: variables.$spacing-gap-lg;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.1s ease-out;
 
-    &__changers {
-        padding: 0 variables.$spacing-gap-sm;
+    &__hidden {
+        opacity: 0;
+        transition: opacity 0.1s ease-out;
+    }
+
+    &__appearing {
+        animation: fadeIn variables.$transition-duration-circle ease-out forwards;
+    }
+
+    .period_data__changers_left {
         position: absolute;
-        width: 100%;
+        left: 40px;
+        z-index: 2;
+    }
+
+    .period_data__changers_right {
+        position: absolute;
+        right: 40px;
+        z-index: 2;
+    }
+
+    .swiper {
+        flex: 1;
+        overflow: hidden;
         height: 100%;
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
+        padding: 0 variables.$spacing-padding-left;
     }
 }

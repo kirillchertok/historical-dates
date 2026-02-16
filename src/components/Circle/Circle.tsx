@@ -1,29 +1,32 @@
-import { useState } from 'react';
 import styles from './Circle.module.scss';
 import { Dot } from './Dot/Dot';
+import { useAppDispatch, usePeriodData } from '../../store/hooks';
+import { setActiveIndex } from '../../store/slices/periodSlice';
+import { periodsData } from '../../data/data';
 
-interface CircleProps {
-    items: number[];
-}
+export const Circle = () => {
+    const dispatch = useAppDispatch();
+    const { activeIndex } = usePeriodData();
 
-export const Circle = ({ items }: CircleProps) => {
-    const [activeIndex, setActiveIndex] = useState(0);
     return (
         <div
             className={styles.circle}
             style={
                 {
-                    '--count': items.length,
+                    '--count': periodsData.length,
                     '--active': activeIndex,
                 } as React.CSSProperties
             }
         >
-            {items.map((data, i) => (
+            {periodsData.map((period, i) => (
                 <Dot
+                    key={i}
                     index={i}
-                    data={data}
-                    setActiveIndex={setActiveIndex}
-                    activeIndex={activeIndex}
+                    label={period.label}
+                    dotNumber={i + 1}
+                    isActive={i === activeIndex}
+                    totalCount={periodsData.length}
+                    onClick={() => dispatch(setActiveIndex(i))}
                 />
             ))}
         </div>

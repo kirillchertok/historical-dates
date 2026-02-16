@@ -3,30 +3,33 @@ import styles from './Dot.module.scss';
 
 interface DotProps {
     index: number;
-    data: number;
-    setActiveIndex: (index: number) => void;
-    activeIndex: number;
+    label: string;
+    dotNumber: number;
+    isActive: boolean;
+    totalCount: number;
+    onClick: () => void;
 }
 
-export const Dot = ({ index, data, setActiveIndex, activeIndex }: DotProps) => {
-    const handleActive = () => setActiveIndex(index);
-    const isActive = index === activeIndex;
-
+export const Dot = ({ index, label, dotNumber, isActive, totalCount, onClick }: DotProps) => {
     return (
         <div
-            key={data}
             className={styles.dotWrapper}
-            style={{ '--i': index } as React.CSSProperties}
+            style={
+                {
+                    '--i': index,
+                    '--count': totalCount,
+                } as React.CSSProperties
+            }
         >
             <button
                 className={classNames(styles.dot, {
                     [styles.active]: isActive,
                 })}
-                onClick={handleActive}
+                onClick={onClick}
             >
-                <span className={styles.number}>{data}</span>
+                <span className={styles.number}>{dotNumber}</span>
             </button>
-            {isActive && <span className={styles.name}>{data}</span>}
+            {isActive && <span className={styles.name}>{label}</span>}
         </div>
     );
 };
