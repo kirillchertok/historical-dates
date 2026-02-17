@@ -4,6 +4,7 @@ $font-size-xs: 14px;
 $font-size-sm: 20px;
 $font-size-md: 25px;
 $font-size-lg: 36px;
+$font-size-lg-2: 76px;
 $font-size-xl: 170px;
 
 $font-color-east-bay: rgba(66, 86, 122, 1);
@@ -14,7 +15,9 @@ $font-color-brilliant-rose: rgba(239, 93, 168, 1);
 $border-color-east-bay: rgba(66, 86, 122, 1);
 $border-color-east-bay-light: rgba(66, 86, 122, 0.2);
 $border-color-gradient: linear-gradient(rgba(56, 119, 238, 1), rgba(239, 93, 168, 1));
-$obrder-color-pickled-bluewood: rgba(48, 62, 88, 0.5);
+$border-color-pickled-bluewood: rgba(48, 62, 88, 0.5);
+$border-color-ghost: rgba(199, 205, 217, 1);
+
 $border-radius-circle: 50%;
 $border-width-sm: 1px;
 $border-width-lg: 5px;
@@ -25,8 +28,51 @@ $bg-color-east-bay: rgba(66, 86, 122, 1);
 $box-sizing: border-box;
 
 $spacing-padding-left: 5%;
-$spacing-gap-sm: 5px;
+$spacing-padding-mobile: 20px 16px;
+$spacing-gap-xs: 5px;
+$spacing-gap-sm: 8px;
 $spacing-gap-md: 10px;
 $spacing-gap-lg: 20px;
+$spacing-gap-xl: 24px;
+$spacing-gap-xxl: 40px;
 
+$size-dot: 6px;
+$size-dot-active: 40px;
+$size-dot-indicator: 8px;
+$size-btn: 40px;
+$size-name-offset: 35px;
+
+$layout-container-width: 80%;
+$layout-grid-rows: 45% 55%;
+$layout-circle-top: 45%;
+$layout-circle-width: 30%;
+$layout-header-height: 17%;
+$layout-header-width: 25%;
+$layout-period-height: 30%;
+$layout-data-height: 30%;
+$layout-container-padding-top: 10%;
+$layout-mobile-header-margin-top: 30%;
+$layout-changers-offset: 40px;
+
+$z-index-base: 1;
+$z-index-circle: 2;
+$z-index-changers: 2;
+
+$transition-duration-fast: 0.1s;
+$transition-duration-base: 0.3s;
 $transition-duration-circle: 0.6s;
+$transition-easing-linear: linear;
+$transition-easing-ease: ease;
+$transition-easing-ease-out: ease-out;
+
+$fade-in-translate-y: 20px;
+$shadow-secondary-btn: 0 0 6px rgba(56, 119, 238, 0.3);
+
+$line-clamp-max: 5;
+
+$circle-rotation-offset: 30deg;
+
+$breakpoint-mobile: 768px;
+
+$scale-hover: 1.05;
+$scale-active: 0.95;

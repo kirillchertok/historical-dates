@@ -1,6 +1,7 @@
-import { useRef, useEffect, useState, useCallback } from 'react';
-import { getCircleDuration } from '../utils/getCircleDuration';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
 import { FadeState } from '../types/FadeState';
+import { getCircleDuration } from '../utils/getCircleDuration';
 
 interface UseFadeTransitionProps {
     activeIndex: number;

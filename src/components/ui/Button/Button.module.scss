@@ -10,8 +10,8 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    transition: all 0.3s linear;
-    width: 40px;
+    transition: all variables.$transition-duration-base variables.$transition-easing-linear;
+    width: variables.$size-btn;
 
     &--primary {
         border: variables.$border-width-sm solid variables.$border-color-east-bay;
@@ -21,14 +21,14 @@
     &--secondary {
         border: none;
         color: variables.$font-color-royal-blue-darker;
-        box-shadow: 0 0 6px rgba(variables.$font-color-royal-blue-darker, 0.3);
+        box-shadow: variables.$shadow-secondary-btn;
     }
 
     &:hover {
-        transform: scale(1.05);
+        transform: scale(variables.$scale-hover);
     }
 
     &:active {
-        transform: scale(0.95);
+        transform: scale(variables.$scale-active);
     }
 }

@@ -1,21 +1,26 @@
-import { useRef, useCallback } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation } from 'swiper/modules';
-import type { Swiper as SwiperType } from 'swiper';
-import 'swiper/css';
-import 'swiper/css/navigation';
+import { useCallback, useRef } from 'react';
+import classNames from 'classnames';
 
-import { ButtonGroup, ButtonSide } from '../../types/Button';
+import type { Swiper as SwiperType } from 'swiper';
+import { Navigation } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
+
+import { periodsData } from '@/data/data';
+import { useAnimatedNumber } from '@/hooks/useAnimatedNumber';
+import { useFadeTransition } from '@/hooks/useFadeTransition';
+import { useSwiperNavigation } from '@/hooks/useSwiperNavigation';
+import { useAppDispatch, usePeriodData } from '@/store/hooks';
+import { goNext, goPrev, setActiveIndex } from '@/store/slices/periodSlice';
+import { ButtonGroup, ButtonSide } from '@/types/Button';
+import { FadeState } from '@/types/FadeState';
+
 import { Button } from '../ui/Button/Button';
 import { PeriodDataBlock } from './PeriodDataBlock/PeriodDataBlock';
-import { useAppDispatch, usePeriodData } from '../../store/hooks';
-import { goNext, goPrev } from '../../store/slices/periodSlice';
-import { useAnimatedNumber } from '../../hooks/useAnimatedNumber';
-import { useFadeTransition } from '../../hooks/useFadeTransition';
-import { useSwiperNavigation } from '../../hooks/useSwiperNavigation';
+
 import styles from './PeriodInfo.module.scss';
-import classNames from 'classnames';
-import { FadeState } from '../../types/FadeState';
+
+import 'swiper/css';
+import 'swiper/css/navigation';
 
 export const PeriodInfo = () => {
     const dispatch = useAppDispatch();
@@ -51,6 +56,7 @@ export const PeriodInfo = () => {
 
     const handleGoPrev = () => dispatch(goPrev());
     const handleGoNext = () => dispatch(goNext());
+    const handleDotClick = (index: number) => dispatch(setActiveIndex(index));
 
     return (
         <div className={styles.container}>
@@ -63,21 +69,38 @@ export const PeriodInfo = () => {
                 <span className={`${styles.year} ${styles.year__end}`}>{animatedEndYear}</span>
             </div>
 
+            <div className={styles.period_label}>{currentPeriod.label}</div>
+
             <div className={styles.current_preriod}>
                 <span className={styles.page_number}>
                     {pageDisplay}/{totalDisplay}
                 </span>
-                <div className={styles.page_number__changers}>
-                    <Button
-                        side={ButtonSide.LEFT}
-                        group={ButtonGroup.PRIMARY}
-                        onClick={handleGoPrev}
-                    />
-                    <Button
-                        side={ButtonSide.RIGHT}
-                        group={ButtonGroup.PRIMARY}
-                        onClick={handleGoNext}
-                    />
+
+                <div className={styles.navigation_row}>
+                    <div className={styles.page_changers}>
+                        <Button
+                            side={ButtonSide.LEFT}
+                            group={ButtonGroup.PRIMARY}
+                            onClick={handleGoPrev}
+                        />
+                        <Button
+                            side={ButtonSide.RIGHT}
+                            group={ButtonGroup.PRIMARY}
+                            onClick={handleGoNext}
+                        />
+                    </div>
+
+                    <div className={styles.period_dots}>
+                        {periodsData.map((_, i) => (
+                            <button
+                                key={i}
+                                className={classNames(styles.period_dot, {
+                                    [styles.period_dot__active]: i === activeIndex,
+                                })}
+                                onClick={() => handleDotClick(i)}
+                            />
+                        ))}
+                    </div>
                 </div>
             </div>
 
@@ -108,6 +131,10 @@ export const PeriodInfo = () => {
                     onSlideChange={handleSlideChange}
                     onReachBeginning={() => setIsBeginning(true)}
                     onReachEnd={() => setIsEnd(true)}
+                    breakpoints={{
+                        0: { slidesPerView: 1.5, spaceBetween: 15 },
+                        769: { slidesPerView: 3, spaceBetween: 25 },
+                    }}
                     className={styles.swiper}
                 >
                     {currentPeriod.events.map((event, i) => (

@@ -1,4 +1,5 @@
-import { useState, useCallback, RefObject } from 'react';
+import { RefObject, useCallback, useState } from 'react';
+
 import type { Swiper as SwiperType } from 'swiper';
 
 export const useSwiperNavigation = (swiperRef: RefObject<SwiperType | null>) => {

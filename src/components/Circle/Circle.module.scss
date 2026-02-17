@@ -1,15 +1,19 @@
 @use '../../styles/variables.scss';
 
 .circle {
-    z-index: 2;
+    z-index: variables.$z-index-circle;
     position: absolute;
-    top: 45%;
+    top: variables.$layout-circle-top;
     left: 50%;
-    width: 30%;
+    width: variables.$layout-circle-width;
     aspect-ratio: 1 / 1;
     border-radius: variables.$border-radius-circle;
     border: variables.$border-width-sm solid variables.$border-color-east-bay-light;
     transform: translate(-50%, -50%) rotate(calc(var(--step) * (-1 * var(--active))));
-    transition: transform variables.$transition-duration-circle ease;
+    transition: transform variables.$transition-duration-circle variables.$transition-easing-ease;
     --step: calc(360deg / var(--count));
+
+    @media (max-width: variables.$breakpoint-mobile) {
+        display: none;
+    }
 }

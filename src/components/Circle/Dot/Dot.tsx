@@ -1,4 +1,5 @@
 import classNames from 'classnames';
+
 import styles from './Dot.module.scss';
 
 interface DotProps {

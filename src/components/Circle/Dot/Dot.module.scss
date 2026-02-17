@@ -6,7 +6,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    transform: rotate(calc(var(--step) * var(--i) + 30deg));
+    transform: rotate(calc(var(--step) * var(--i) + #{variables.$circle-rotation-offset}));
     pointer-events: none;
 }
 
@@ -15,8 +15,16 @@
     top: 0;
     left: 50%;
     transform: translate(-50%, -50%)
-        rotate(calc(-1 * (var(--step) * (var(--i) - var(--active)) + 30deg)));
-    width: 6px;
+        rotate(
+            calc(
+                -1 *
+                    (
+                        var(--step) * (var(--i) - var(--active)) +
+                            #{variables.$circle-rotation-offset}
+                    )
+            )
+        );
+    width: variables.$size-dot;
     aspect-ratio: 1 / 1;
     border-radius: variables.$border-radius-circle;
     color: variables.$font-color-east-bay;
@@ -25,7 +33,7 @@
     cursor: pointer;
     pointer-events: all;
     font-size: 0;
-    transition: all 0.3s linear;
+    transition: all variables.$transition-duration-base variables.$transition-easing-linear;
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -34,13 +42,13 @@
 
 .dot:hover {
     font-size: variables.$font-size-sm;
-    width: 40px;
+    width: variables.$size-dot-active;
     background-color: variables.$bg-color-white;
 }
 
 .active {
     font-size: variables.$font-size-sm;
-    width: 40px;
+    width: variables.$size-dot-active;
     background-color: variables.$bg-color-white;
 }
 
@@ -49,8 +57,16 @@
     top: 0%;
     left: 50%;
     transform: translate(-50%, -50%)
-        rotate(calc(-1 * (var(--step) * (var(--i) - var(--active)) + 30deg)))
-        translateX(calc(50% + 35px));
+        rotate(
+            calc(
+                -1 *
+                    (
+                        var(--step) * (var(--i) - var(--active)) +
+                            #{variables.$circle-rotation-offset}
+                    )
+            )
+        )
+        translateX(calc(50% + #{variables.$size-name-offset}));
     color: variables.$font-color-east-bay;
     font-size: variables.$font-size-sm;
 }

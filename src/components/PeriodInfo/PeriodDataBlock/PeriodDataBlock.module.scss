@@ -8,6 +8,10 @@
     align-items: flex-start;
     gap: variables.$spacing-gap-md;
     margin: 0 variables.$spacing-padding-left;
+
+    @media (max-width: variables.$breakpoint-mobile) {
+        margin: 0;
+    }
 }
 
 .year {
@@ -23,7 +27,7 @@
     line-height: 1.5;
     overflow: hidden;
     display: -webkit-box;
-    -webkit-line-clamp: 5;
+    -webkit-line-clamp: variables.$line-clamp-max;
     -webkit-box-orient: vertical;
     text-overflow: ellipsis;
 }

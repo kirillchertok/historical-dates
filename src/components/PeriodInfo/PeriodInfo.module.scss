@@ -3,7 +3,7 @@
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(variables.$fade-in-translate-y);
     }
     to {
         opacity: 1;
@@ -15,13 +15,22 @@
     width: 100%;
     height: 100%;
     position: absolute;
-    z-index: 1;
-    padding-top: 10%;
+    z-index: variables.$z-index-base;
+    padding-top: variables.$layout-container-padding-top;
+
+    @media (max-width: variables.$breakpoint-mobile) {
+        position: relative;
+        padding: variables.$spacing-padding-mobile;
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
 }
 
 .header {
-    height: 17%;
-    width: 25%;
+    height: variables.$layout-header-height;
+    width: variables.$layout-header-width;
     padding-left: variables.$spacing-padding-left;
     border-left: variables.$border-width-lg solid transparent;
     border-image: variables.$border-color-gradient 1;
@@ -31,16 +40,33 @@
         font-size: variables.$font-size-lg;
         color: variables.$font-color-east-bay;
     }
+
+    @media (max-width: variables.$breakpoint-mobile) {
+        height: auto;
+        margin-top: variables.$layout-mobile-header-margin-top;
+        margin-bottom: variables.$spacing-gap-xl;
+        padding: 0;
+        border: none;
+
+        &__text {
+            font-size: variables.$font-size-md;
+        }
+    }
 }
 
 .period {
     width: 100%;
-    height: 30%;
+    height: variables.$layout-period-height;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     gap: variables.$spacing-gap-lg;
+
+    @media (max-width: variables.$breakpoint-mobile) {
+        height: auto;
+        margin-bottom: variables.$spacing-gap-sm;
+    }
 }
 
 .year {
@@ -53,21 +79,92 @@
     &__end {
         color: variables.$font-color-brilliant-rose;
     }
+
+    @media (max-width: variables.$breakpoint-mobile) {
+        font-size: variables.$font-size-lg-2;
+        font-weight: bold;
+    }
+}
+
+.period_label {
+    display: none;
+
+    @media (max-width: variables.$breakpoint-mobile) {
+        display: block;
+        text-align: left;
+        font-size: 16px;
+        font-weight: bold;
+        color: variables.$font-color-east-bay;
+        margin-bottom: variables.$spacing-gap-xl;
+        order: 1;
+    }
 }
 
 .current_preriod {
     margin-top: 2%;
     padding-left: variables.$spacing-padding-left;
+
+    @media (max-width: variables.$breakpoint-mobile) {
+        margin-top: variables.$spacing-gap-xl;
+        padding-left: 0;
+        order: 4;
+    }
 }
 
 .page_number {
     font-size: variables.$font-size-xs;
     color: variables.$font-color-east-bay;
 
-    &__changers {
-        padding-top: variables.$spacing-gap-sm;
-        display: flex;
+    @media (max-width: variables.$breakpoint-mobile) {
+        font-size: variables.$font-size-sm;
+    }
+}
+
+.navigation_row {
+    display: flex;
+    align-items: center;
+    padding-top: variables.$spacing-gap-xs;
+    gap: variables.$spacing-gap-md;
+
+    @media (max-width: variables.$breakpoint-mobile) {
+        padding-top: variables.$spacing-gap-md;
         gap: variables.$spacing-gap-md;
+    }
+}
+
+.page_changers {
+    display: flex;
+    gap: variables.$spacing-gap-md;
+
+    @media (max-width: variables.$breakpoint-mobile) {
+        gap: variables.$spacing-gap-md;
+    }
+}
+
+.period_dots {
+    display: none;
+
+    @media (max-width: variables.$breakpoint-mobile) {
+        display: flex;
+        align-items: center;
+        gap: variables.$spacing-gap-sm;
+        margin-left: variables.$spacing-gap-lg;
+    }
+}
+
+.period_dot {
+    width: variables.$size-dot-indicator;
+    height: variables.$size-dot-indicator;
+    border-radius: variables.$border-radius-circle;
+    border: none;
+    background-color: variables.$border-color-east-bay-light;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color variables.$transition-duration-base
+        variables.$transition-easing-ease;
+
+    &__active {
+        background-color: variables.$font-color-east-bay;
     }
 }
 
@@ -76,31 +173,41 @@
     align-items: center;
     position: relative;
     width: 100%;
-    height: 30%;
+    height: variables.$layout-data-height;
     margin-top: variables.$spacing-gap-lg;
     opacity: 1;
     transform: translateY(0);
-    transition: opacity 0.1s ease-out;
+    transition: opacity variables.$transition-duration-fast variables.$transition-easing-ease-out;
 
     &__hidden {
         opacity: 0;
-        transition: opacity 0.1s ease-out;
+        transition: opacity variables.$transition-duration-fast
+            variables.$transition-easing-ease-out;
     }
 
     &__appearing {
-        animation: fadeIn variables.$transition-duration-circle ease-out forwards;
+        animation: fadeIn variables.$transition-duration-circle
+            variables.$transition-easing-ease-out forwards;
     }
 
-    .period_data__changers_left {
+    &__changers_left {
         position: absolute;
-        left: 40px;
-        z-index: 2;
+        left: variables.$layout-changers-offset;
+        z-index: variables.$z-index-changers;
+
+        @media (max-width: variables.$breakpoint-mobile) {
+            display: none;
+        }
     }
 
-    .period_data__changers_right {
+    &__changers_right {
         position: absolute;
-        right: 40px;
-        z-index: 2;
+        right: variables.$layout-changers-offset;
+        z-index: variables.$z-index-changers;
+
+        @media (max-width: variables.$breakpoint-mobile) {
+            display: none;
+        }
     }
 
     .swiper {
@@ -108,5 +215,16 @@
         overflow: hidden;
         height: 100%;
         padding: 0 variables.$spacing-padding-left;
+
+        @media (max-width: variables.$breakpoint-mobile) {
+            padding: variables.$spacing-gap-lg 0 0 0;
+            border-top: variables.$border-width-sm solid variables.$border-color-ghost;
+        }
+    }
+
+    @media (max-width: variables.$breakpoint-mobile) {
+        height: auto;
+        margin-top: variables.$spacing-gap-lg;
+        order: 3;
     }
 }

@@ -1,5 +1,7 @@
 import { ButtonHTMLAttributes } from 'react';
-import { ButtonSide, ButtonGroup } from '../../../types/Button';
+
+import { ButtonGroup, ButtonSide } from '../../../types/Button';
+
 import styles from './Button.module.scss';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

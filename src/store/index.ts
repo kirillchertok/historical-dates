@@ -1,4 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
+
 import periodReducer from './slices/periodSlice';
 
 export const store = configureStore({

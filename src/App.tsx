@@ -1,5 +1,6 @@
-import './styles/global.scss';
 import { Home } from './pages/Home/Home';
+
+import './styles/global.scss';
 
 function App() {
     return <Home />;

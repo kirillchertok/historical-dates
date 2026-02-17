@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export const useAnimatedNumber = (target: number, duration: number = 500) => {
     const [current, setCurrent] = useState(target);

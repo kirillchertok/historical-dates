@@ -1,8 +1,10 @@
-import styles from './Circle.module.scss';
+import { periodsData } from '@/data/data';
+import { useAppDispatch, usePeriodData } from '@/store/hooks';
+import { setActiveIndex } from '@/store/slices/periodSlice';
+
 import { Dot } from './Dot/Dot';
-import { useAppDispatch, usePeriodData } from '../../store/hooks';
-import { setActiveIndex } from '../../store/slices/periodSlice';
-import { periodsData } from '../../data/data';
+
+import styles from './Circle.module.scss';
 
 export const Circle = () => {
     const dispatch = useAppDispatch();

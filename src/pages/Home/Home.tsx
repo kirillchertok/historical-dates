@@ -1,5 +1,6 @@
 import { Circle } from '../../components/Circle/Circle';
 import { PeriodInfo } from '../../components/PeriodInfo/PeriodInfo';
+
 import styles from './Home.module.scss';
 
 export const Home = () => {
